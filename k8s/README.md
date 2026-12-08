@@ -22,30 +22,21 @@ kubectl create ns n8n
 kubectl -n n8n apply -f n8n_manifest.yaml
 
 
-callback
+## OAuth callbacks
+
+Use the callback URL shown by the corresponding n8n OAuth credential. For this
+deployment it normally follows this pattern:
+
+```text
 https://n8n.kdvops.com/rest/oauth2-credential/callback
+```
 
-e@MSA4EuVAZZWeYd
+## Credential handling
 
-
-TIKTOK SANDBOX
-Client key
-sbawgf0tiouggb2iae
-
-Client secret
-OfJuAWHr0HcMgfYWRZwk9Zo10UKeH70d
-
-
-
-
-Instagram 
-Node ID
-17841475532202324
-
-TOken
-IGAAPqcwHBZARJBZAE12Mmt3ZA2lQVi1BQTN6SnJRSDFGamFPYzFSSzVUWlRoZAmFaY3RqZAzg4WXh2RjAxdzg2Wno0X243MXlfZA2dyQ3hweDhqVE1idzBfR3NiZAmRGaF9HWXM4eXozTDJHODB4Qk40ZAkZAOeDU2b1BRaHkzOTN0T0FwQQZDZD
-Access Token 
-EAAR6gzZCwIkoBPetZAzScvXW6EZAMnblZAR87NUHVl9YaaBcO3KYrNvrnvOCYfZA0ZBoZBuhYPVVpoK4sGIHWkzyiZBp9mDpHkRLqmG9oYTKR6lO1ej6MAoSqT6aKWxXpUyyJOdAqyumHDZBTlk5zm7DXxPXfIjGNTkwT7TLQPeOyWLJZAGtN1EY7D3N02LLvDEnvNcEEV2l3s3rcHHla890r6n2gVnEFmzWsLggXpkuBTeipyGQZDZD
-Long life token
-EAAR6gzZCwIkoBPXLSlgHOJEEd9j9NF4DRWhPyR7eLL1dVUWy9ZAx04qMMqOLUM7k9Nr1woSq0MGTtYoGP3S7MQo3l9U77oUAG8ZBhGR2Tw4jMvPqBxeEqImYZCc1l9cHSTzDjCo0BGHj0O289TQkpCBw9PWsf83QxmTfZABnZCqoHZBb0dvFI8J4vXZCrZCiP
-
+- Store TikTok, Instagram, Facebook and other provider credentials in n8n's
+  encrypted credential store.
+- Never commit client secrets, access tokens, node IDs or application keys.
+- Kubernetes runtime secrets must be referenced through `Secret` or
+  `SealedSecret` resources; do not place plaintext values in manifests or docs.
+- Revoke and rotate any credential that has appeared in Git history before
+  using it again.
