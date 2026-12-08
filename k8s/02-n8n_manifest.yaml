@@ -23,8 +23,16 @@ data:
   # ===== n8n en dominio raíz (https://n8n.kdvops.com) =====
   N8N_HOST: n8n.kdvops.com
   N8N_PROTOCOL: https
-  WEBHOOK_URL: https://n8n.kdvops.com
+  N8N_WEBHOOK_URL: https://n8n.kdvops.com/
   N8N_EDITOR_BASE_URL: https://n8n.kdvops.com
+  N8N_PROXY_HOPS: "1"
+  # Migrate the legacy binaryData path before the n8n 3.x upgrade.
+  N8N_MIGRATE_FS_STORAGE_PATH: "true"
+  # Preserve current behavior across upcoming default changes.
+  N8N_UNVERIFIED_PACKAGES_ENABLED: "true"
+  N8N_RUNNERS_TASK_TIMEOUT: "300"
+  N8N_COMPRESSION_NODE_MAX_DECOMPRESSED_SIZE_BYTES: "2147483648"
+  N8N_COMPRESSION_NODE_MAX_ZIP_ENTRIES: "5000"
   # ===== Métricas Prometheus =====
   N8N_METRICS: "true"
   N8N_METRICS_PREFIX: "n8n"
@@ -38,7 +46,7 @@ metadata:
   namespace: n8n
   labels:
     app: n8n
-    version: "2.4.5"
+    version: "2.50.8"
 spec:
   replicas: 1
 
@@ -85,9 +93,7 @@ spec:
 
       containers:
         - name: n8n
-          #image: n8nio/n8n:2.20.11
-          #image: n8nio/n8n:2.26.3
-          image: n8nio/n8n:2.34.1
+          image: n8nio/n8n:2.50.8
           imagePullPolicy: Always
 
           ports:
