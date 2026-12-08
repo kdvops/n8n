@@ -1,14 +1,4 @@
 apiVersion: v1
-kind: Secret
-metadata:
-  name: postgres-secret
-type: Opaque
-stringData:
-  POSTGRES_DB: appdb
-  POSTGRES_USER: appuser
-  POSTGRES_PASSWORD: strongpassword
----
-apiVersion: v1
 kind: Service
 metadata:
   name: postgres
@@ -51,10 +41,24 @@ spec:
             - containerPort: 5432
               name: postgres
 
-          envFrom:
-            - secretRef:
-                name: postgres-secret
           env:
+            # Reuse the SealedSecret-backed credentials consumed by n8n.
+            # This keeps the database password encrypted in Git.
+            - name: POSTGRES_DB
+              valueFrom:
+                secretKeyRef:
+                  name: n8n-db-secret
+                  key: DB_POSTGRESDB_DATABASE
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: n8n-db-secret
+                  key: DB_POSTGRESDB_USER
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: n8n-db-secret
+                  key: DB_POSTGRESDB_PASSWORD
             - name: PGDATA
               value: /var/lib/postgresql/data/pgdata
 
