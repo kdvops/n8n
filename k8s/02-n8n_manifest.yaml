@@ -26,8 +26,6 @@ data:
   N8N_WEBHOOK_URL: https://n8n.kdvops.com/
   N8N_EDITOR_BASE_URL: https://n8n.kdvops.com
   N8N_PROXY_HOPS: "1"
-  # Migrate the legacy binaryData path before the n8n 3.x upgrade.
-  N8N_MIGRATE_FS_STORAGE_PATH: "true"
   # Keep unverified community packages disabled to reduce supply-chain risk.
   N8N_UNVERIFIED_PACKAGES_ENABLED: "false"
   N8N_RUNNERS_TASK_TIMEOUT: "300"
@@ -46,7 +44,7 @@ metadata:
   namespace: n8n
   labels:
     app: n8n
-    version: "2.50.8"
+    version: "3.5.4"
 spec:
   replicas: 1
 
@@ -93,7 +91,7 @@ spec:
 
       containers:
         - name: n8n
-          image: n8nio/n8n:2.50.8
+          image: n8nio/n8n:3.5.4
           imagePullPolicy: Always
 
           ports:
@@ -112,6 +110,17 @@ spec:
             # The credential values still come from n8n-db-secret.
             - name: DB_POSTGRESDB_HOST
               value: postgres
+            - name: N8N_RUNNERS_MODE
+              value: external
+            - name: N8N_RUNNERS_BROKER_LISTEN_ADDRESS
+              value: 0.0.0.0
+            - name: N8N_NATIVE_PYTHON_RUNNER
+              value: "true"
+            - name: N8N_RUNNERS_AUTH_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: n8n-runners-secret
+                  key: N8N_RUNNERS_AUTH_TOKEN
 
           volumeMounts:
             - name: data
@@ -124,6 +133,27 @@ spec:
             limits:
               cpu: "1"
               memory: 1Gi
+
+        - name: task-runners
+          image: n8nio/runners:3.5.4
+          imagePullPolicy: Always
+
+          env:
+            - name: N8N_RUNNERS_TASK_BROKER_URI
+              value: http://127.0.0.1:5679
+            - name: N8N_RUNNERS_AUTH_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: n8n-runners-secret
+                  key: N8N_RUNNERS_AUTH_TOKEN
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 768Mi
 
       volumes:
         - name: data
