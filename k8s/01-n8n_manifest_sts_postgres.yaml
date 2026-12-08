@@ -27,7 +27,7 @@ metadata:
   name: postgres
 spec:
   serviceName: postgres
-  replicas: 0
+  replicas: 1
   selector:
     matchLabels:
       app: postgres
