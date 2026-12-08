@@ -28,8 +28,8 @@ data:
   N8N_PROXY_HOPS: "1"
   # Migrate the legacy binaryData path before the n8n 3.x upgrade.
   N8N_MIGRATE_FS_STORAGE_PATH: "true"
-  # Preserve current behavior across upcoming default changes.
-  N8N_UNVERIFIED_PACKAGES_ENABLED: "true"
+  # Keep unverified community packages disabled to reduce supply-chain risk.
+  N8N_UNVERIFIED_PACKAGES_ENABLED: "false"
   N8N_RUNNERS_TASK_TIMEOUT: "300"
   N8N_COMPRESSION_NODE_MAX_DECOMPRESSED_SIZE_BYTES: "2147483648"
   N8N_COMPRESSION_NODE_MAX_ZIP_ENTRIES: "5000"
