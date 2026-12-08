@@ -25,7 +25,7 @@ spec:
     metadata:
       labels:
         app: postgres
-        version: "latest"
+        version: "18"
       annotations:
         sidecar.istio.io/inject: "true"
         #traffic.sidecar.istio.io/excludeInboundPorts: "5432"
@@ -35,7 +35,8 @@ spec:
         fsGroup: 999
       containers:
         - name: postgres
-          image: postgres:latest
+          # Pin the major version: the persistent data directory was initialized by PostgreSQL 18.
+          image: postgres:18
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5432
