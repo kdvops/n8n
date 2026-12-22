@@ -36,6 +36,13 @@ data:
   N8N_METRICS_PREFIX: "n8n"
   N8N_METRICS_INCLUDE_DEFAULT_METRICS: "true"
   N8N_METRICS_INCLUDE_WORKFLOW_METRICS: "true"
+  # ===== n8n Assistant sandbox (Opción B: n8n-sandbox-service en DGX 10.0.0.111:8081) =====
+  # El sandbox corre como contenedor privilegiado (Docker-in-Docker) en la DGX Spark.
+  # Isolation débil (dev/test). Para producción usar Setup 1 (k3s + Sysbox).
+  # El API key se inyecta vía secretRef n8n-sandbox-secret (SealedSecret).
+  N8N_INSTANCE_AI_SANDBOX_ENABLED: "true"
+  N8N_INSTANCE_AI_SANDBOX_PROVIDER: "n8n-sandbox"
+  N8N_SANDBOX_SERVICE_URL: "http://10.0.0.111:8081"
 ---
 apiVersion: argoproj.io/v1alpha1
 kind: Rollout
@@ -104,6 +111,8 @@ spec:
                 name: n8n-secrets
             - secretRef:
                 name: n8n-db-secret
+            - secretRef:
+                name: n8n-sandbox-secret
 
           env:
             # Force the stable headless Service instead of the pod-specific DNS name.
