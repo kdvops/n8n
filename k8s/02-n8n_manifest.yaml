@@ -47,6 +47,13 @@ data:
   # Sin API key (SearXNG es free/open-source). El n8n Assistant usa esta
   # instancia para buscar docs/APIs externas. El formato JSON ya está activo.
   N8N_INSTANCE_AI_SEARXNG_URL: "http://10.0.0.111:8888"
+  # ===== Modelo LLM: New API (in-cluster, same key as OpenClaw) =====
+  # New API corre en k3s (namespace new-api, svc http://new-api.new-api.svc.cluster.local:3000).
+  # El n8n Assistant lo usa como endpoint OpenAI-compatible custom vía N8N_INSTANCE_AI_MODEL_URL.
+  # La API key se inyecta vía secretRef n8n-newapi-secret (SealedSecret, misma key que OpenClaw).
+  # Modelos disponibles: qwen4-35b-a3b-compact, dgx-coding, qwen4-35b-a3b-ultra, community-sc117-abliterated-q2_0
+  N8N_INSTANCE_AI_MODEL_URL: "http://new-api.new-api.svc.cluster.local:3000/v1"
+  N8N_INSTANCE_AI_MODEL: "qwen4-35b-a3b-compact"
 ---
 apiVersion: argoproj.io/v1alpha1
 kind: Rollout
@@ -117,6 +124,8 @@ spec:
                 name: n8n-db-secret
             - secretRef:
                 name: n8n-sandbox-secret
+            - secretRef:
+                name: n8n-newapi-secret
 
           env:
             # Force the stable headless Service instead of the pod-specific DNS name.
