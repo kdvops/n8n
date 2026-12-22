@@ -43,6 +43,10 @@ data:
   N8N_INSTANCE_AI_SANDBOX_ENABLED: "true"
   N8N_INSTANCE_AI_SANDBOX_PROVIDER: "n8n-sandbox"
   N8N_SANDBOX_SERVICE_URL: "http://10.0.0.111:8081"
+  # ===== Web search: SearXNG self-hosted en DGX (10.0.0.111:8888) =====
+  # Sin API key (SearXNG es free/open-source). El n8n Assistant usa esta
+  # instancia para buscar docs/APIs externas. El formato JSON ya está activo.
+  N8N_INSTANCE_AI_SEARXNG_URL: "http://10.0.0.111:8888"
 ---
 apiVersion: argoproj.io/v1alpha1
 kind: Rollout
