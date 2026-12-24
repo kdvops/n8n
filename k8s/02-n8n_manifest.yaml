@@ -109,7 +109,7 @@ spec:
 
       containers:
         - name: n8n
-          image: n8nio/n8n:3.7.4
+          image: n8nio/n8n:3.7.6
           imagePullPolicy: Always
 
           ports:
@@ -157,7 +157,7 @@ spec:
               memory: 1Gi
 
         - name: task-runners
-          image: n8nio/runners:3.7.4
+          image: n8nio/runners:3.7.6
           imagePullPolicy: Always
 
           env:
