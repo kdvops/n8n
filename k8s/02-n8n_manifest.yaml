@@ -124,11 +124,11 @@ spec:
                 name: n8n-sandbox-secret
 
           env:
-            # Allow workflows and AI nodes to use the configured two-hour timeout.
+            # Allow workflows and AI nodes to use the configured 24-hour timeout.
             - name: EXECUTIONS_TIMEOUT_MAX
-              value: "7200"
+              value: "86400"
             - name: N8N_AI_TIMEOUT_MAX
-              value: "7200000"
+              value: "86400000"
             # Force the stable headless Service instead of the pod-specific DNS name.
             # The credential values still come from n8n-db-secret.
             - name: DB_POSTGRESDB_HOST
